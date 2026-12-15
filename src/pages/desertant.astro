@@ -1,0 +1,227 @@
+---
+import hair1 from '../media/hair1.jpeg';
+import hair2 from '../media/hair2.jpeg';
+import hair3 from '../media/hair3.jpeg';
+import bridalServiceImage from '../media/service_bridal.jpeg';
+import hairServiceImage from '../media/service_hair.jpeg';
+import wigServiceImage from '../media/service_wig.jpeg';
+import work1 from '../media/work1.jpeg';
+import work2 from '../media/work2.jpeg';
+import work3 from '../media/work3.jpeg';
+import work4 from '../media/work4.jpeg';
+import work5 from '../media/work5.jpeg';
+
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const pageUrl = `${base}desertant/`;
+
+const featured = [
+  { tag: "Hair services", name: "Cut & finish", claim: "Thoughtful cuts, shaped around you.", image: hairServiceImage.src, tone: "teal", tilt: "-4.77deg" },
+  { tag: "Wig services", name: "Personal styling", claim: "Beautiful hair, fitted with care.", image: wigServiceImage.src, tone: "forest", tilt: "0deg" },
+  { tag: "Bridal collection", name: "The occasion", claim: "Styled with care for your special day.", image: bridalServiceImage.src, tone: "dark-teal", tilt: "-2.6deg" },
+  { tag: "Cut & style", name: "Fresh shape", claim: "A cut that feels like you.", image: work1.src, tone: "dusty-pink", tilt: "3.2deg" },
+  { tag: "Style & finish", name: "Everyday ease", claim: "Good hair for real life.", image: work2.src, tone: "slate", tilt: "7.83deg" },
+  { tag: "Event styling", name: "The occasion", claim: "Beautiful, lasting occasion hair.", image: work4.src, tone: "terracotta", tilt: "-1.17deg" },
+  { tag: "Finishing", name: "The final touch", claim: "Soft shape, texture and movement.", image: work5.src, tone: "sand", tilt: "5.42deg" },
+];
+
+const workLooks = [
+  ["Soft shape", "Cut & finish", "Hair in its element.", hair1.src, "faun"],
+  ["Everyday ease", "Style & finish", "Easy to wear, lovely to live in.", hair2.src, "teal"],
+  ["A fresh shape", "Cut & style", "Shape, texture and quiet confidence.", hair3.src, "dusty-pink"],
+  ["The occasion", "Event styling", "Beautiful occasion hair.", work3.src, "light-peach"],
+  ["The final touch", "Finishing", "The finish makes it personal.", work4.src, "terracotta"],
+  ["In motion", "Watch the finish", "Good hair has room to move.", work5.src, "slate"],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Calume — Hair artist & stylist</title>
+    <meta name="description" content="Calume is an independent hair stylist creating thoughtful cuts, personal colour and beautiful occasion hair." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inclusive+Sans:ital,wght@0,300..700;1,300..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body id="top">
+    <header class="site-head" id="site-head">
+      <a class="brandmark" href={pageUrl} aria-label="Calume home">
+        <svg viewBox="0 0 40 38" width="23" height="22" aria-hidden="true">
+          <rect class="brand-bg" width="40" height="38" rx="9"></rect>
+          <g class="brand-fg">
+            <path d="M17.9 7.5H22.1V30.5H17.9Z M22.1 16.72H26.3V21.15H22.1Z M13.7 16.72H17.9V21.15H13.7Z M26.3 12.43H30.5V16.85H26.3Z M9.5 12.43H13.7V16.85H9.5Z M26.3 21.15H30.5V25.57H26.3Z M9.5 21.15H13.7V25.57H9.5Z"></path>
+          </g>
+        </svg>
+        <span>Calume</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu"><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <details>
+          <summary>Hair services</summary>
+          <div class="nav-panel">
+            <div class="nav-grid">
+              {workLooks.slice(0, 6).map(([name, kind, , image]) => (
+                <a class="nav-model" href="#work">
+                  <span class="nav-thumb"><img src={image} alt="" /></span>
+                  <span><strong>{name}</strong><small>{kind}</small></span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </details>
+        <a href="#services">Services</a>
+        <a href="#work">My work</a>
+        <a href="#contact">About & booking</a>
+        <a href="#contact-me">Book a visit</a>
+      </nav>
+    </header>
+
+    <main class="stage">
+      <div class="col">
+        <section class="hero">
+          <h1><em>Hair that feels</em> like you.</h1>
+          <p>Independent hair artist · cut & colour</p>
+        </section>
+
+        <section class="feature-cards" aria-label="Featured Calume hair services">
+          {featured.map((card) => (
+            <div>
+              <a class:list={["feature-card", `tone-${card.tone}`]} href="#services" style={`--tilt:${card.tilt}`}>
+                <div class="fc-head">
+                  <span class="fc-tag">{card.tag}</span>
+                  <strong class="fc-name">{card.name}</strong>
+                  <p class="fc-claim">{card.claim}</p>
+                </div>
+                <div class="fc-image"><img src={card.image} alt="" /></div>
+              </a>
+            </div>
+          ))}
+        </section>
+
+        <section class="sdk-section" id="sdk">
+          <div class="sdk-copy">
+            <h2>Services,<br /><em>your way.</em></h2>
+            <p>Thoughtful cuts, personal colour, and feel-good styling shaped around you.</p>
+            <div class="btn-row"><a class="btn outline" href="#contact">Hair services</a><a class="btn outline" href="#contact">Wig services</a><a class="btn outline" href="#contact">Bridal collection</a></div>
+          </div>
+          <article class="release">
+            <p class="eyebrow">A note on the collection</p>
+            <div class="release-meta"><strong>Good hair</strong></div>
+            <h3>has room to move.</h3>
+            <ul><li>Soft lines, made personal</li><li>Easy to wear, lovely to live in</li><li>Shape and texture, not a uniform</li></ul>
+            <a class="btn release-btn" href="#contact">Find your service</a>
+          </article>
+        </section>
+
+        <section class="model-section" id="work">
+          <div class="section-head">
+            <div><h2>My work</h2><p>A study of shape, texture, and the quiet confidence of hair that feels like you.</p></div>
+            <a class="btn outline small" href="#gallery">View more</a>
+          </div>
+          <div class="model-rail">
+            <div class="model-track">
+              {[...workLooks, ...workLooks].map(([name, kind, claim, image, tone], index) => (
+                <a class:list={["model-card", `tone-${tone}`]} href="#gallery" aria-hidden={index >= workLooks.length ? "true" : undefined} tabindex={index >= workLooks.length ? "-1" : undefined}>
+                  <div class="model-top"><img src={image} alt="" /><strong>{name}</strong></div>
+                  <span class="model-kind">{kind}</span>
+                  <p>{claim}</p>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="benefits">
+          <h2>Good hair. Worn with joy.</h2>
+          <div class="benefit-grid">
+            <article><img src={hair1.src} alt="" /><h3>Soft shape</h3><p>Cut & finish</p></article>
+            <article><img src={hair2.src} alt="" /><h3>Everyday ease</h3><p>Style & finish</p></article>
+            <article><img src={hair3.src} alt="" /><h3>A fresh shape</h3><p>Cut & style</p></article>
+            <article><img src={work4.src} alt="" /><h3>The occasion</h3><p>Event styling</p></article>
+          </div>
+        </section>
+
+        <section class="use-cases" id="services">
+          <div class="section-head"><h2>Services, your way</h2><a class="btn outline small" href="#contact">Find a service</a></div>
+          <div class="use-row">
+            <a class="use-card chat-card" href="#contact"><div class="use-copy"><h3>Hair services</h3><p>Thoughtful cuts, personal colour, and feel-good styling shaped around you.</p></div><div class="use-demo chat-demo"><div><b>Cut & finish</b><span>Soft shape, made personal</span></div><div class="mine"><span>Colour & lived-in texture</span></div></div><img src={hairServiceImage.src} alt="Hair services" /></a>
+            <a class="use-card notes-card" href="#contact"><div class="use-copy"><h3>Wig services</h3><p>Beautiful hair, fitted and styled with care for an easy, confident finish.</p></div><div class="use-demo notes-demo"><small>PERSONALISED FITTING</small><h4>Hair, beautifully yours</h4><p>Consultation · fitting · styling</p></div><img src={wigServiceImage.src} alt="Wig services" /></a>
+            <a class="use-card market-card" href="#contact"><div class="use-copy"><h3>Bridal collection</h3><p>Styled with care for your special day, with room for the whole celebration to feel like you.</p></div><div class="use-demo market-demo"><div class="market-photo"></div><h4>The bridal edit</h4><p>Trial · styling · finishing touch</p></div><img src={bridalServiceImage.src} alt="Bridal hair styling" /></a>
+          </div>
+        </section>
+
+        <section class="news" id="gallery">
+          <div class="section-head"><div><h2>A little hair inspiration</h2><p>Good hair, worn with joy.</p></div><a class="btn outline small" href="#contact">Book a visit</a></div>
+          <div class="post-grid">
+            <a class="post-card" href="#contact"><img src={hair1.src} alt="Long, glossy waves with a soft, defined shape" /><div><span class="tag">Soft shape</span><h3>Cut & finish</h3><p>Calume work collection</p></div></a>
+            <a class="post-card" href="#contact"><img src={hair2.src} alt="A softly styled look with polished, flowing waves" /><div><span class="tag">Everyday ease</span><h3>Style & finish</h3><p>Calume work collection</p></div></a>
+            <a class="post-card" href="#contact"><img src={hair3.src} alt="A smooth, shaped hairstyle with glossy movement" /><div><span class="tag">A fresh shape</span><h3>Cut & style</h3><p>Calume work collection</p></div></a>
+          </div>
+        </section>
+      </div>
+
+      <section class="try-cta">
+        <div class="try-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 38" fill="currentColor"><path d="M17.9 7.5H22.1V30.5H17.9Z M22.1 16.72H26.3V21.15H22.1Z M13.7 16.72H17.9V21.15H13.7Z M26.3 12.43H30.5V16.85H26.3Z M9.5 12.43H13.7V16.85H9.5Z M26.3 21.15H30.5V25.57H26.3Z M9.5 21.15H13.7V25.57H9.5Z"></path></svg>
+        </div>
+        <div class="try-copy" id="contact"><h2>Your next<br />good hair <u>day.</u></h2><p><strong>Tell me what your hair is dreaming of.</strong> I’ll be in touch to find a time that works.</p><p>No pressure. Just a friendly first chat about your hair.</p></div>
+        <div class="btn-row" id="contact-me"><a class="btn" href="mailto:hello@calume.studio">Ask about an appointment</a><a class="btn outline" href="#services">Explore services</a></div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="company">
+      <div class="footer-grid">
+        <div class="footer-brand"><a class="brandmark" href={pageUrl}><svg viewBox="0 0 40 38" width="23" height="22" aria-hidden="true"><rect class="brand-bg" width="40" height="38" rx="9"></rect><g class="brand-fg"><path d="M17.9 7.5H22.1V30.5H17.9Z M22.1 16.72H26.3V21.15H22.1Z M13.7 16.72H17.9V21.15H13.7Z M26.3 12.43H30.5V16.85H26.3Z M9.5 12.43H13.7V16.85H9.5Z M26.3 21.15H30.5V25.57H26.3Z M9.5 21.15H13.7V25.57H9.5Z"></path></g></svg><span>Calume</span></a></div>
+        <div><h4>Explore</h4><a href="#work">Works</a><a href="#services">Services</a><a href="#gallery">Inspiration</a><a href="#contact">Contact</a></div>
+        <div><h4>Services</h4><a href="#services">Hair services</a><a href="#services">Wig services</a><a href="#services">Bridal collection</a></div>
+        <div><h4>Studio</h4><a href="#contact">About</a><a href="#contact">Booking</a></div>
+        <div><h4>Contact</h4><a href="mailto:hello@calume.studio">Email Calume</a></div>
+      </div>
+      <div class="footer-bar"><span>Good hair, good energy, always.</span><a href="#top">Back to top ↑</a></div>
+    </footer>
+
+    <script>
+      const toggle = document.querySelector(".nav-toggle");
+      const nav = document.querySelector(".site-nav");
+      const head = document.querySelector(".site-head");
+      toggle?.addEventListener("click", () => {
+        const open = toggle.getAttribute("aria-expanded") !== "true";
+        toggle.setAttribute("aria-expanded", String(open));
+        nav?.classList.toggle("is-open", open);
+        head?.classList.toggle("nav-open", open);
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  :root {
+    --cream:#fbfaf4; --ink:#0e1113; --teal:#c3d3ce; --forest:#181e1d; --terracotta:#db704c;
+    --sand:#d6d0c3; --dusty:#b6969d; --slate:#344b5a; --faun:#cec4bb; --stone:#b4aea6;
+    --dark-teal:#1c525d; --cool-grey:#dcdedf; --soft-beige:#e5ddca; --warm-grey:#b7b6b4;
+  }
+  *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--cream);color:var(--ink);font-family:"JetBrains Mono",monospace;-webkit-font-smoothing:antialiased} h1,h2,h3,h4,p{margin-top:0} h1,h2,h3,h4,.brandmark span,.brandmark,.btn,.fc-name,.fc-claim,.model-card strong{font-family:"Inclusive Sans","Helvetica Neue",sans-serif} a{color:inherit} img{display:block;max-width:100%}
+  .site-head{position:absolute;z-index:20;top:0;left:0;right:0;height:110px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(24px,3vw,40px)}
+  .brandmark{display:inline-flex;align-items:center;gap:8px;text-decoration:none}.brandmark span{font-size:18px;font-weight:700;letter-spacing:-.04em}.brand-bg{fill:currentColor;fill-opacity:.1}.brand-fg{fill:currentColor}
+  .site-nav{display:flex;align-items:center;gap:40px;font-family:"Inclusive Sans",sans-serif;font-size:16px;font-weight:700}.site-nav>a,.site-nav summary{list-style:none;text-decoration:none;cursor:pointer}.site-nav summary::-webkit-details-marker{display:none}.site-nav summary:after{content:"";display:inline-block;width:9px;height:9px;margin-left:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-3px)}.site-nav details{position:relative}.nav-panel{position:absolute;top:38px;right:-20px;width:max-content;padding:24px;background:#fff;border-radius:32px;box-shadow:0 12px 30px #0002}.nav-panel-short{width:320px}.nav-grid{display:grid;grid-template-columns:repeat(3,max-content);gap:8px}.nav-panel-short .nav-grid{grid-template-columns:repeat(2,1fr)}.nav-model{display:flex;align-items:center;gap:12px;padding:6px 12px 6px 6px;border-radius:12px;text-decoration:none}.nav-model:hover{background:#f2f1ea}.nav-model strong,.nav-model small{display:block}.nav-model small{margin-top:2px;color:#6e7577;font-size:11px}.nav-thumb{width:40px;height:40px;border-radius:8px;overflow:hidden}.nav-thumb img{width:100%;height:100%;object-fit:cover}.nav-toggle{display:none}
+  .stage{min-height:100vh;padding:0 clamp(24px,5vw,64px) 80px}.col{max-width:1172px;margin:auto;padding-top:clamp(160px,14vh,212px);display:flex;flex-direction:column;gap:150px}.hero{display:flex;flex-direction:column;gap:32px}.hero h1{max-width:1050px;font-size:clamp(52px,8.6vw,120px);line-height:.85;letter-spacing:-.06em;font-weight:700}.hero h1 em{display:block;font-style:normal}.hero p{font-size:18px}
+  .feature-cards{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;width:100%;padding:32px 0}.feature-cards>div{display:flex;align-items:center}.feature-cards>div:not(:last-child){margin-right:-40px}.feature-cards>div:hover{z-index:3}.feature-card{--bg:var(--teal);--card-ink:var(--ink);position:relative;width:412px;aspect-ratio:377/550;border-radius:32px;background:var(--bg);color:var(--card-ink);overflow:hidden;text-decoration:none;box-shadow:0 20px 76px #0002;transform:rotate(var(--tilt));transition:.34s cubic-bezier(.16,1,.3,1)}.feature-card:hover{transform:rotate(calc(var(--tilt) * .7)) translateY(-8px) scale(1.02);box-shadow:0 32px 100px #0007}.tone-teal{--bg:var(--teal)}.tone-forest{--bg:var(--forest);--card-ink:var(--cream)}.tone-dark-teal{--bg:var(--dark-teal);--card-ink:var(--cream)}.tone-dusty-pink{--bg:var(--dusty);--card-ink:var(--ink)}.tone-slate{--bg:var(--slate);--card-ink:var(--cream)}.tone-terracotta{--bg:var(--terracotta);--card-ink:var(--ink)}.tone-sand{--bg:var(--sand)}.tone-faun{--bg:var(--faun)}.tone-light-peach{--bg:#f8dbca}.tone-soft-beige{--bg:var(--soft-beige)}.tone-stone{--bg:var(--stone)}.tone-warm-grey{--bg:var(--warm-grey)}.tone-cool-grey{--bg:var(--cool-grey)}.fc-head{position:relative;height:43%;display:flex;flex-direction:column;gap:11px;padding:64px 40px 12px}.fc-tag{position:absolute;top:24px;right:24px;padding:6px 12px;border-radius:40px;background:#0e11130d;font-size:12px;text-transform:uppercase;white-space:nowrap}.tone-forest .fc-tag,.tone-dark-teal .fc-tag,.tone-slate .fc-tag{background:#fbfaf414}.fc-name{font-size:34px;line-height:1.15}.fc-claim{height:50px;margin:0;font-size:18px;font-weight:500}.fc-image{position:absolute;left:0;right:0;bottom:0;height:58%;overflow:hidden}.fc-image img{width:100%;height:100%;object-fit:cover}
+  .sdk-section{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}.sdk-copy,.release{display:flex;flex-direction:column}.sdk-copy{gap:40px}.sdk-copy h2,.section-head h2,.model-section h2,.benefits h2,.news h2,.try-copy h2{font-size:40px;line-height:1.06;letter-spacing:-.04em}.sdk-copy p,.release p,.release li,.section-head p{font-size:16px;line-height:1.7}.btn-row{display:flex;flex-wrap:wrap;gap:16px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 20px;border:2px solid var(--ink);border-radius:16px;background:var(--ink);color:var(--cream);font-size:18px;font-weight:700;text-decoration:none}.btn.outline{background:transparent;color:var(--ink)}.btn.small{padding:8px 14px;border-radius:12px;font-size:16px}.release{gap:24px;padding:40px;border-radius:32px;background:var(--ink);color:var(--cream)}.release .eyebrow{margin:0;color:#fbfaf488;font-size:12px;text-transform:uppercase}.release-meta{display:flex;align-items:baseline;gap:16px}.release-meta strong{font-family:"Inclusive Sans",sans-serif;font-size:72px;line-height:.9}.release-meta time{color:#fbfaf488;font-size:12px}.release h3{font-size:24px}.release ul{margin:0;padding:0;list-style:none}.release li{display:flex;gap:12px;color:#fbfaf4cc}.release li:before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:50%;background:var(--teal)}.release-btn{align-self:flex-start;background:var(--cream);color:var(--ink);border-color:var(--cream);font-size:16px}
+  .model-section{display:flex;flex-direction:column;gap:40px}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}.section-head>div{max-width:602px}.section-head h2{margin:0 0 12px}.section-head p{margin:0}.model-rail{width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,var(--ink) 8%,var(--ink) 92%,transparent);mask-image:linear-gradient(to right,transparent,var(--ink) 8%,var(--ink) 92%,transparent)}.model-track{display:flex;width:max-content;animation:rail 90s linear infinite}.model-track:hover{animation-play-state:paused}.model-card{--bg:#f2f1ea;flex:0 0 300px;min-height:190px;margin-right:16px;padding:24px;border-radius:24px;background:var(--bg);text-decoration:none;display:flex;flex-direction:column;gap:12px}.model-card.tone-teal{--bg:var(--teal)}.model-card.tone-forest{--bg:var(--forest);color:var(--cream)}.model-card.tone-dusty-pink{--bg:var(--dusty)}.model-card.tone-slate{--bg:var(--slate);color:var(--cream)}.model-card.tone-terracotta{--bg:var(--terracotta)}.model-card.tone-dark-teal{--bg:var(--dark-teal);color:var(--cream)}.model-card.tone-warm-grey{--bg:var(--warm-grey)}.model-card.tone-sand{--bg:var(--sand)}.model-card.tone-cool-grey{--bg:var(--cool-grey)}.model-card.tone-soft-beige{--bg:var(--soft-beige)}.model-card.tone-stone{--bg:var(--stone)}.model-card.tone-faun{--bg:var(--faun)}.model-card.tone-light-peach{--bg:#f8dbca}.model-top{display:flex;align-items:center;gap:12px}.model-top img{width:32px;height:32px;border-radius:8px}.model-top strong{font-size:24px}.model-kind{font-size:11px;text-transform:uppercase}.model-card p{margin-top:auto;font-family:"Inclusive Sans",sans-serif;font-size:16px}.model-card[aria-hidden=true]{opacity:.65}@keyframes rail{to{transform:translateX(-50%)}}
+  .benefits{display:flex;flex-direction:column;gap:40px}.benefits h2{margin:0}.benefit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.benefit-grid article{display:flex;flex-direction:column;gap:16px;padding:16px;border-radius:32px;background:#f2f1ea}.benefit-grid img{width:100%;height:220px;object-fit:cover;border-radius:20px}.benefit-grid h3{margin:8px 8px 0;font-size:20px}.benefit-grid p{margin:0 8px 8px;color:#2c3134;font-size:14px;line-height:1.7}
+  .use-cases{display:flex;flex-direction:column;gap:40px}.use-row{display:flex;gap:16px;width:100vw;margin-left:calc(50% - 50vw);padding:72px 24px 132px;overflow-x:auto}.use-card{position:relative;flex:0 0 min(1200px,calc(100vw - 88px));height:540px;display:grid;grid-template-columns:1fr 1fr .6fr;border-radius:32px;overflow:hidden;text-decoration:none}.chat-card{background:var(--dark-teal);color:var(--cream)}.notes-card{background:var(--stone);color:var(--ink)}.market-card{background:var(--slate);color:var(--cream)}.use-copy{display:flex;flex-direction:column;justify-content:center;padding:40px 64px}.use-copy h3{margin:0 0 12px;font-size:56px}.use-copy p{font-size:16px;line-height:1.7}.use-demo{align-self:end;height:420px;padding:24px;border-radius:24px 24px 0 0;background:#f9f8f2;color:var(--ink)}.chat-demo{display:flex;flex-direction:column;gap:12px}.chat-demo>div{max-width:220px;padding:12px;border-radius:16px;background:#e7eee9}.chat-demo b{display:block;font-family:"Inclusive Sans",sans-serif}.chat-demo .mine{align-self:flex-end;background:#c3d3ce}.notes-demo{padding:48px 32px}.notes-demo small{letter-spacing:.15em}.notes-demo h4{margin:24px 0 12px;font-size:32px}.market-demo{padding:16px}.market-photo{height:220px;border-radius:16px;background:linear-gradient(135deg,#b6969d,#d6d0c3)}.use-card>img{position:relative;width:100%;height:100%;object-fit:cover}
+  .news{display:flex;flex-direction:column;gap:40px}.post-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.post-card{overflow:hidden;border-radius:24px;background:#f2f1ea;text-decoration:none}.post-card>img{width:100%;aspect-ratio:16/9;object-fit:cover}.post-card>div{display:flex;flex-direction:column;align-items:flex-start;padding:24px}.tag{display:inline-flex;padding:6px 12px;border-radius:40px;background:#0e11130d;font-size:11px;text-transform:uppercase}.post-card h3{margin:16px 0;font-family:"Inclusive Sans",sans-serif;font-size:20px}.post-card p{margin:auto 0 0;color:#62696c;font-size:12px}
+  .try-cta{position:relative;overflow:hidden;min-height:420px;margin-top:-150px;padding:96px max(24px,calc((100vw - 1172px)/2));display:flex;flex-direction:column;justify-content:center;gap:40px;background:var(--ink);color:var(--cream)}.try-cta>*{position:relative}.try-copy{max-width:720px}.try-copy h2{margin:0 0 24px;font-size:72px}.try-copy h2 u{text-decoration:none}.try-copy p{color:#fbfaf4cc}.try-mark{position:absolute;right:max(24px,calc((100vw - 1172px)/2));top:50%;width:320px;transform:translateY(-50%);color:var(--cream);opacity:.07}.try-mark svg{width:100%;height:auto}.try-cta .btn{background:var(--cream);border-color:var(--cream);color:var(--ink)}.try-cta .btn.outline{background:transparent;border-color:#fbfaf466;color:var(--cream)}
+  .site-footer{max-width:1172px;margin:80px auto 0;padding:40px 0}.footer-grid{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:32px;padding-bottom:32px;border-bottom:1px solid #0e11131a}.footer-grid>div{display:flex;flex-direction:column;gap:12px}.footer-grid h4{font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;color:#777}.footer-grid a{font-size:14px;text-decoration:none}.footer-brand .brandmark{align-self:flex-start}.footer-bar{display:flex;justify-content:space-between;gap:16px;padding-top:24px;font-size:11px;color:#777}.footer-bar button{border:0;background:none;font-size:11px}
+
+  @media(max-width:1180px){.feature-card{width:340px}.fc-head{padding:64px 32px 12px}.benefit-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:860px){
+    .site-head{position:absolute;height:88px}.nav-toggle{display:block;position:relative;width:40px;height:44px;border:0;background:none}.nav-toggle span,.nav-toggle span:before,.nav-toggle span:after{position:absolute;left:8px;width:24px;height:2px;background:currentColor}.nav-toggle span:before,.nav-toggle span:after{content:"";left:0}.nav-toggle span:before{top:-5px}.nav-toggle span:after{top:5px}.site-head.nav-open{position:fixed;background:var(--cream)}.site-nav{display:none;position:fixed;inset:88px 0 0;z-index:29;padding:24px;overflow-y:auto;flex-direction:column;align-items:flex-start;gap:24px;background:var(--cream);font-size:18px}.site-nav.is-open{display:flex}.site-nav details{width:100%}.nav-panel,.nav-panel-short{position:static;width:100%;padding:12px 0 0;background:none;box-shadow:none}.nav-grid,.nav-panel-short .nav-grid{grid-template-columns:repeat(2,1fr)}.nav-model{padding-left:0}.nav-thumb{display:none}
+    .stage{padding-inline:24px}.col{padding-top:130px;gap:80px}.hero h1{font-size:clamp(48px,14vw,72px)}.hero p{font-size:16px}.feature-cards{flex-direction:column;gap:32px}.feature-cards>div:not(:last-child){margin-right:0}.feature-card{width:min(100%,412px);transform:none}.feature-card:hover{transform:translateY(-8px) scale(1.01)}.sdk-section{grid-template-columns:1fr}.model-rail{margin-top:0}.benefit-grid{grid-template-columns:1fr}.use-card{flex-basis:calc(100vw - 48px);grid-template-columns:1fr;grid-template-rows:auto 1fr;height:560px}.use-card>img{display:none}.use-copy{padding:32px}.use-demo{height:300px;margin:0 24px}.post-grid{grid-template-columns:1fr}.try-cta{margin-top:-80px;padding:80px 24px}.try-copy h2{font-size:52px}.try-mark{width:220px}.footer-grid{grid-template-columns:repeat(2,1fr)}.footer-brand{grid-column:1/-1}
+  }
+  @media(max-width:680px){.section-head{align-items:flex-start}.section-head h2,.sdk-copy h2,.benefits h2,.news h2{font-size:32px}.sdk-copy{gap:24px}.release{padding:24px}.release-meta strong{font-size:56px}.model-card{flex-basis:260px}.benefit-grid article{padding:24px}.use-row{padding-block:24px 48px}.use-copy h3{font-size:40px}.footer-grid{gap:24px}.footer-bar{flex-direction:column}.footer-grid a{font-size:12px}}
+</style>
