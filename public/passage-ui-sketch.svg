@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="2000" viewBox="0 0 1440 2000">
+  <defs>
+    <style>
+      .paper { fill: #f4f1e8 }
+      .ink { fill: #18372f }
+      .clay { fill: #bd6950 }
+      .sand { fill: #dca966 }
+      .mist { fill: #dfe6e3 }
+      .line { fill: none; stroke: #18372f; stroke-width: 2 }
+      .muted-line { fill: none; stroke: #18372f; stroke-opacity: .22; stroke-width: 2 }
+      .title { font: 700 22px Georgia, serif; fill: #18372f }
+      .label { font: 700 13px Arial, sans-serif; letter-spacing: 1.5px; fill: #18372f }
+      .body { font: 16px Arial, sans-serif; fill: #18372f }
+      .small { font: 12px Arial, sans-serif; fill: #18372f }
+      .note { font: 600 14px Arial, sans-serif; fill: #9c4f3a }
+      .white { fill: #f4f1e8 }
+      .dash { fill: none; stroke: #bd6950; stroke-width: 3; stroke-dasharray: 9 8 }
+    </style>
+  </defs>
+
+  <rect class="paper" width="1440" height="2000"/>
+  <text x="64" y="62" class="label">THE PASSAGE CO. / CONCEPT SKETCH</text>
+  <text x="64" y="104" class="title" style="font-size:38px">A more cinematic, useful travel planning experience</text>
+  <text x="64" y="134" class="small">Annotated directional sketch—not a final visual design</text>
+
+  <!-- Hero -->
+  <rect x="64" y="170" width="1312" height="430" rx="4" class="ink"/>
+  <rect x="64" y="170" width="1312" height="430" rx="4" class="mist" opacity=".18"/>
+  <text x="96" y="206" class="label white">01  BRAND + NAVIGATION</text>
+  <text x="96" y="244" class="body white">Route mark  /  Journeys  /  How it works  /  Stories</text>
+  <rect x="1128" y="202" width="184" height="48" rx="24" class="paper"/>
+  <text x="1152" y="232" class="label">PLAN A JOURNEY  ↗</text>
+
+  <text x="96" y="390" class="title white" style="font-size:82px">Travel well.</text>
+  <text x="96" y="468" class="title white" style="font-size:82px; font-style:italic">Remember more.</text>
+  <text x="96" y="512" class="body white">Thoughtful destination advice + complete trip planning.</text>
+  <rect x="96" y="536" width="236" height="42" rx="21" class="white"/>
+  <text x="118" y="563" class="label">WHERE DO YOU WANT TO GO?</text>
+  <circle cx="1260" cy="470" r="72" class="line" style="stroke:#f4f1e8"/>
+  <text x="1218" y="466" class="label white">START</text>
+  <text x="1224" y="492" class="title white" style="font-size:28px">→</text>
+
+  <path d="M1376 170h88" class="dash"/>
+  <text x="1390" y="158" class="note" transform="rotate(90 1390 158)">Cinematic, not stocky</text>
+
+  <!-- Discovery strip -->
+  <text x="64" y="650" class="label">02  TRIP DISCOVERY / FIRST DECISION</text>
+  <rect x="64" y="674" width="1312" height="160" rx="4" class="paper" stroke="#18372f" stroke-width="2"/>
+  <rect x="64" y="674" width="430" height="160" rx="4" class="mist"/>
+  <text x="96" y="716" class="label">I'M TRAVELLING FOR</text>
+  <text x="96" y="766" class="title" style="font-size:34px">A honeymoon</text>
+  <text x="96" y="804" class="small">Honeymoon · family · slow travel · solo · celebration</text>
+  <rect x="494" y="674" width="430" height="160" fill="#f4f1e8" stroke="#18372f" stroke-opacity=".22" stroke-width="2"/>
+  <text x="526" y="716" class="label">WHEN</text>
+  <text x="526" y="766" class="title" style="font-size:34px">October — November</text>
+  <text x="526" y="804" class="small">Choose a month or stay flexible</text>
+  <rect x="924" y="674" width="452" height="160" rx="4" class="clay"/>
+  <text x="956" y="716" class="label white">WHAT FEELS RIGHT?</text>
+  <text x="956" y="766" class="title white" style="font-size:34px">Show me a direction  →</text>
+  <text x="956" y="804" class="small white">A useful planning entry, not a generic explore action</text>
+
+  <!-- Services -->
+  <text x="64" y="900" class="label">03  SERVICE DISCOVERY / EXPANDABLE ROWS</text>
+  <rect x="64" y="924" width="1312" height="310" rx="4" class="paper" stroke="#18372f" stroke-width="2"/>
+  <line x1="64" y1="1028" x2="1376" y2="1028" class="muted-line"/>
+  <line x1="64" y1="1132" x2="1376" y2="1132" class="muted-line"/>
+
+  <text x="96" y="980" class="label">01</text>
+  <text x="150" y="980" class="title" style="font-size:38px">Find your destination</text>
+  <text x="150" y="1010" class="small">Ideal for: curious travellers · 7–14 days · starting point: a feeling</text>
+  <rect x="1046" y="938" width="286" height="76" rx="38" class="sand"/>
+  <text x="1068" y="982" class="label">DREAM IT  →</text>
+  <path d="M1332 966c38-54 78-54 116-54" class="dash"/>
+
+  <text x="96" y="1084" class="label">02</text>
+  <text x="150" y="1084" class="title" style="font-size:38px">Move without the worry</text>
+  <text x="150" y="1114" class="small">Flights · trains · cruises · rental cars · every connection aligned</text>
+  <rect x="1046" y="1042" width="286" height="76" rx="38" class="mist"/>
+  <text x="1068" y="1086" class="label">PLAN THE ROUTE  →</text>
+
+  <text x="96" y="1188" class="label">03</text>
+  <text x="150" y="1188" class="title" style="font-size:38px">Make it all-inclusive</text>
+  <text x="150" y="1218" class="small">Stays · tours · experiences · one connected proposal</text>
+  <rect x="1046" y="1146" width="286" height="76" rx="38" class="ink"/>
+  <text x="1068" y="1190" class="label white">BUILD THE TRIP  →</text>
+
+  <!-- Process -->
+  <text x="64" y="1300" class="label">04  PROCESS / TRUST THROUGH CLARITY</text>
+  <rect x="64" y="1324" width="1312" height="260" rx="4" class="ink"/>
+  <text x="96" y="1370" class="label white">A CLEAR JOURNEY</text>
+  <circle cx="210" cy="1462" r="28" class="sand"/>
+  <text x="202" y="1468" class="label">01</text>
+  <line x1="238" y1="1462" x2="628" y2="1462" class="line" style="stroke:#f4f1e8"/>
+  <circle cx="628" cy="1462" r="28" class="sand"/>
+  <text x="620" y="1468" class="label">02</text>
+  <line x1="656" y1="1462" x2="1046" y2="1462" class="line" style="stroke:#f4f1e8"/>
+  <circle cx="1046" cy="1462" r="28" class="sand"/>
+  <text x="1038" y="1468" class="label">03</text>
+
+  <text x="150" y="1524" class="label white">SHARE THE FEELING</text>
+  <text x="568" y="1524" class="label white">SHAPE THE PLAN</text>
+  <text x="986" y="1524" class="label white">TRAVEL WITH CONFIDENCE</text>
+
+  <!-- Proof + CTA -->
+  <text x="64" y="1648" class="label">05  PROOF + FINAL CONVERSION</text>
+  <rect x="64" y="1672" width="800" height="240" rx="4" class="mist"/>
+  <text x="96" y="1716" class="label">FEATURED JOURNEY / HONEYMOON / 10 DAYS</text>
+  <text x="96" y="1790" class="title" style="font-size:42px">“It felt effortless from the first conversation.”</text>
+  <text x="96" y="1830" class="body">Eniola &amp; Emmanuel — Zanzibar + Zanzibar archipelago</text>
+  <rect x="864" y="1672" width="512" height="240" rx="4" class="clay"/>
+  <text x="896" y="1716" class="label white">YOUR NEXT JOURNEY</text>
+  <text x="896" y="1788" class="title white" style="font-size:44px">Where would you</text>
+  <text x="896" y="1834" class="title white" style="font-size:44px; font-style:italic">like to begin?</text>
+  <rect x="896" y="1854" width="448" height="42" rx="21" fill="#f4f1e8"/>
+  <text x="918" y="1881" class="label">TELL US THE IDEA  ↗</text>
+
+  <text x="64" y="1968" class="note">Magic comes from: a distinctive brand mark · real planning inputs · progressive interaction · editorial photography · restrained motion.</text>
+</svg>
